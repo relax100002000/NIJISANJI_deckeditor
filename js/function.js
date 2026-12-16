@@ -87,6 +87,8 @@ function escapeHtml(s)
 }
 
 function isParallel(c) { return c[ID] != c[CARDNO]; }
+// クラスは「太陽|星」のように複数持つチャンネルがある
+function classList(c) { return c[CLASS] ? c[CLASS].split("|") : []; }
 function splitTags(c) { return c[TAGS] ? c[TAGS].split("|") : []; }
 function colorList(c) { return c[COLORS] ? c[COLORS].split("") : []; }
 
@@ -246,7 +248,7 @@ function search()
 	var onlyIO = $("#onlyIO").prop("checked");
 	var colorAnd = $("#colorAnd").prop("checked");
 	var onlyChannelClass = $("#onlyChannelClass").prop("checked");
-	var chClass = channelArr.length ? channelArr[0][CLASS] : "";
+	var chClass = channelArr.length ? classList(channelArr[0]) : [];
 
 	var wantColors = COLOR_ORDER.filter(function(k) { return $("#c_" + k).prop("checked"); });
 	var wantNone = $("#c_none").prop("checked");
@@ -263,8 +265,9 @@ function search()
 
 		if(c[TYPE] != "カラー")
 		{
-			if(c[CLASS] && !$("#" + CLASS_CHECK[c[CLASS]]).prop("checked")) continue;
-			if(onlyChannelClass && chClass && c[CLASS] && c[CLASS] != chClass) continue;
+			var cls = classList(c);
+			if(cls.length && !cls.some(function(k) { return $("#" + CLASS_CHECK[k]).prop("checked"); })) continue;
+			if(onlyChannelClass && chClass.length && cls.length && !cls.some(function(k) { return chClass.indexOf(k) != -1; })) continue;
 
 			if(c[LEVEL] !== "")
 			{
@@ -381,7 +384,7 @@ function changePage(x)
 /* ========================================================= */
 
 function typeIdx(c) { return TYPE_ORDER.indexOf(c[TYPE]); }
-function classIdx(c) { var i = CLASS_ORDER.indexOf(c[CLASS]); return i == -1 ? 9 : i; }
+function classIdx(c) { var i = CLASS_ORDER.indexOf(classList(c)[0]); return i == -1 ? 9 : i; }
 function lvNum(c) { return c[LEVEL] === "" ? 99 : parseInt(c[LEVEL], 10); }
 function powNum(c) { return c[POWER] === "" ? 0 : parseInt(c[POWER], 10); }
 function idKey(c)
@@ -479,7 +482,7 @@ function delDeck(zone, idx)
 function addAllColors()
 {
 	colorArr = [];
-	for(var i = 0; i < cardData.length; i++) if(cardData[i][TYPE] == "カラー") colorArr.push(cardData[i]);
+	for(var i = 0; i < cardData.length; i++) if(cardData[i][TYPE] == "カラー" && !isParallel(cardData[i])) colorArr.push(cardData[i]);
 	sortColor();
 	showAlldeck();
 }
@@ -615,8 +618,7 @@ function updatechart()
 		if(c[LEVEL] !== "") lv[Math.min(parseInt(c[LEVEL], 10), 7)]++;
 		var cl = colorList(c);
 		for(var j = 0; j < cl.length; j++) col[COLOR_ORDER.indexOf(cl[j])]++;
-		var ci = CLASS_ORDER.indexOf(c[CLASS]);
-		if(ci >= 0) cls[ci]++;
+		classList(c).forEach(function(k) { var ci = CLASS_ORDER.indexOf(k); if(ci >= 0) cls[ci]++; });
 	}
 
 	levelobj.data.datasets[0].data = lv; levelobj.update();
@@ -847,7 +849,7 @@ function showInfotable(c)
 	str += infoRow("カード番号", escapeHtml(c[ID]) + (isParallel(c) ? " <span style='color:#888;margin-top:0px;'>(" + escapeHtml(c[CARDNO]) + " のパラレル)</span>" : ""));
 	str += infoRow("カード名", escapeHtml(c[NAME]));
 	str += infoRow("種類", escapeHtml(c[TYPE]));
-	if(c[CLASS]) str += infoRow("クラス", escapeHtml(c[CLASS]));
+	if(c[CLASS]) str += infoRow("クラス", escapeHtml(classList(c).join("／")));
 	if(c[TYPE] != "チャンネル") str += infoRow("色", colorChips(c));
 	if(c[LEVEL] !== "") str += infoRow("Lv", escapeHtml(c[LEVEL]));
 	if(c[POWER] !== "") str += infoRow("パワー", escapeHtml(c[POWER]));
@@ -1316,6 +1318,13 @@ function showVersion()
 	var str = "";
 	str += "NIJISANJI 7 Colors Card Game Deck Builder\n";
 	str += "(based on WIXOSS_deckeditor by ZZZ)\n";
+	str += "\n";
+	str += "20261216 v1.02\n";
+	str += "1.卡表更新 (2026-12-16 官方カード検索)：441 張含パラレル／197 種，BP01 補齊 47 張 (010、011、020、092～095、100、109～118、120～122 及其パラレル)\n";
+	str += "2.新增 BP01 カラーカード C★ (NJ-BP01-C01～C07)，視為同色 NJ-SD-Cxx 的異圖\n";
+	str += "3.支援雙クラス チャンネル (おせき班 太陽／星、さくゆい 月／彗星)：クラス篩選與「チャンネルと同じクラスのみ」任一符合即可\n";
+	str += "4.「7色を入れる」只放入本體，不會連異圖一起放\n";
+	str += "5.更新卡表工具：BP01 カラーカード C★ 歸為異圖、換行統一、PRODUCT_LIST 輸出発売日\n";
 	str += "\n";
 	str += "20261209 v1.01\n";
 	str += "1.點預覽大圖開啟異圖選擇視窗：加入／替換每點一次處理 1 張，視窗不關閉\n";

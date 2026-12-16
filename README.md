@@ -22,12 +22,21 @@ NIJISANJI 7 Colors Card Game（にじなな）的組牌器，以 WIXOSS_deckedit
 - 以上 50／1／7 依據官方スターターデッキ商品仕様
 
 ## 資料
-- 卡片資料：[公式カード検索](https://www.takaratomy.co.jp/products/nijisanji-7colors/card-search/)（2026-12-09 取得，387 張含パラレル／176 種）
+- 卡片資料：[公式カード検索](https://www.takaratomy.co.jp/products/nijisanji-7colors/card-search/)（2026-12-16 取得，441 張含パラレル／197 種）
   - BP01 COLORS IGNITION 虹の幕開け、SD01～SD04 スターターデッキ、カラーカード NJ-SD-C01～C07
+  - BP01 的カラーカード C★（NJ-BP01-C01～C07）當作同色 NJ-SD-Cxx 的異圖
+  - 有雙クラス的チャンネル（CLASS 欄為 `太陽|星` 這種格式），篩選時任一クラス符合即可
 - 卡圖：直接外連官網 `card-search/images/card/`（縮圖 `thumb/`）；讀不到時改顯示文字卡圖
 - 更新資料：`tools/export_card_info_console.js`（在官方カード検索頁的 Console 執行，下載新的 card_info.js）
 
 ## Release note
+20261216 v1.02
+1. 卡表更新（2026-12-16 官方カード検索）：441 張含パラレル／197 種，BP01 補齊 47 張（010、011、020、092～095、100、109～118、120～122 及其パラレル）
+2. 新增 BP01 カラーカード C★（NJ-BP01-C01～C07），視為同色 NJ-SD-Cxx 的異圖
+3. 支援雙クラス チャンネル（おせき班 太陽／星、さくゆい 月／彗星）：クラス篩選與「チャンネルと同じクラスのみ」任一符合即可
+4. 「7色を入れる」只放入本體，不會連異圖一起放
+5. `tools/export_card_info_console.js`：BP01 カラーカード C★ 歸為 NJ-SD-Cxx 異圖、換行統一為 \n、PRODUCT_LIST 輸出発売日欄位
+
 20261209 v1.01
 1. 點預覽大圖開啟異圖選擇視窗：加入／替換每點一次處理 1 張，視窗不關閉（從牌組點開時預設替換，第一次先換滑鼠所在那張）
 2. 資料表移除レアリティ、イラスト、収録；搜尋移除レアリティ篩選、クラス不顯示讀音
