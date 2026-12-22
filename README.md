@@ -31,6 +31,9 @@ NIJISANJI 7 Colors Card Game（にじなな）的組牌器，以 WIXOSS_deckedit
 - 更新資料：`tools/export_card_info_console.js`（在官方カード検索頁的 Console 執行，下載新的 card_info.js）
 
 ## Release note
+20261222 v1.06
+1.手機版：牌組列展開時縮小高度，不再擋住卡片庫
+
 20261222 v1.05
 1. search/ 卡片搜尋頁新增組牌功能：畫面底部可收合的牌組列（チャンネル1／デッキ50／カラーカード7），牌組清單與 Deck Code 和 index.html 共用 localStorage（NJDeckNameList），可載入 index.html 存的牌組，儲存／另存後 index.html 也看得到；同卡號最多4張（デッキに1枚指定卡為1張）
 2. 牌組列展開時：點卡庫的卡＝加入牌組，長按1秒＝看詳細；收起時點卡＝看詳細；詳情頁有「＋加入牌組」（可選異圖後加入）；長按1秒（電腦右鍵）牌組裡的卡圖＝更換成其他異圖；「匯出」顯示 Deck Code，「匯入」貼上 Deck Code

@@ -1319,7 +1319,9 @@ function showVersion()
 	str += "NIJISANJI 7 Colors Card Game Deck Builder\n";
 	str += "(based on WIXOSS_deckeditor by ZZZ)\n";
 	str += "\n";
-	str += "20261222 v1.05\n";
+	str += "20261222 v1.06\n";
+	str += "1.手機版牌組列展開時縮小高度\n";
+	str += "\n20261222 v1.05\n";
 	str += "1.search/ 卡片搜尋頁新增組牌功能：底部可收合牌組列，牌組與 index.html 共用 (NJDeckNameList)；點卡加入／長按看詳細／長按牌組內的卡換異圖；匯出顯示 Deck Code，匯入貼上 Deck Code\n";
 	str += "\n";
 	str += "20261222 v1.04\n";
