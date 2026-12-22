@@ -1319,6 +1319,11 @@ function showVersion()
 	str += "NIJISANJI 7 Colors Card Game Deck Builder\n";
 	str += "(based on WIXOSS_deckeditor by ZZZ)\n";
 	str += "\n";
+	str += "20261222 v1.03\n";
+	str += "1.新增 search/index.html：手機友善的卡片搜尋頁 (可安裝成 App)，含搜尋語法、篩選面板、異圖切換、註解 (與組牌器共用)\n";
+	str += "2.搜尋頁橫向卡自動旋轉填滿縮圖格；詳情頁不顯示レアリティ／イラスト／商品\n";
+	str += "3.與官方カード検索再確認卡表 (2026-12-22)：441 張，內容無差異\n";
+	str += "\n";
 	str += "20261216 v1.02\n";
 	str += "1.卡表更新 (2026-12-16 官方カード検索)：441 張含パラレル／197 種，BP01 補齊 47 張 (010、011、020、092～095、100、109～118、120～122 及其パラレル)\n";
 	str += "2.新增 BP01 カラーカード C★ (NJ-BP01-C01～C07)，視為同色 NJ-SD-Cxx 的異圖\n";

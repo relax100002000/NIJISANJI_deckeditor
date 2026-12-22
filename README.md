@@ -3,6 +3,7 @@
 NIJISANJI 7 Colors Card Game（にじなな）的組牌器，以 WIXOSS_deckeditor 為基礎改寫（版面沿用 ANGE_UNITE_deckeditor）。
 
 ## 使用方式
+搜尋頁：開啟 `search/index.html`。
 直接用瀏覽器開啟 `index.html`。
 
 - 右側搜尋結果點一下 → 加入牌組；牌組中點一下 → 移除；牌組中右鍵 → 再加一張同卡
@@ -30,6 +31,11 @@ NIJISANJI 7 Colors Card Game（にじなな）的組牌器，以 WIXOSS_deckedit
 - 更新資料：`tools/export_card_info_console.js`（在官方カード検索頁的 Console 執行，下載新的 card_info.js）
 
 ## Release note
+20261222 v1.03
+1. 新增 search/index.html：手機友善的卡片搜尋頁（可安裝成 App），搜尋語法、篩選面板（種類／クラス／色／レベル／パワー／タグ／IO・デッキに1枚／商品）、異圖切換、註解（與組牌器共用）
+2. 搜尋頁橫向卡自動旋轉填滿縮圖格；詳情頁不顯示レアリティ／イラスト／商品
+3. 與官方カード検索再確認卡表（2026-12-22）：441 張，內容無差異，卡表不變
+
 20261216 v1.02
 1. 卡表更新（2026-12-16 官方カード検索）：441 張含パラレル／197 種，BP01 補齊 47 張（010、011、020、092～095、100、109～118、120～122 及其パラレル）
 2. 新增 BP01 カラーカード C★（NJ-BP01-C01～C07），視為同色 NJ-SD-Cxx 的異圖
