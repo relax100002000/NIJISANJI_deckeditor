@@ -31,6 +31,9 @@ NIJISANJI 7 Colors Card Game（にじなな）的組牌器，以 WIXOSS_deckedit
 - 更新資料：`tools/export_card_info_console.js`（在官方カード検索頁的 Console 執行，下載新的 card_info.js）
 
 ## Release note
+20261222 v1.07
+1.搜尋頁卡片庫：禁止卡加紅色實線框、制限卡加橘色虛線框
+
 20261222 v1.06
 1.手機版：牌組列展開時縮小高度，不再擋住卡片庫
 
