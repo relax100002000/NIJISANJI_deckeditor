@@ -221,7 +221,7 @@ function hay(x, field, comments){
 	if(field == 'text') return norm(c[TEXT]);
 	if(field == 'illust') return norm(ARTS[c[CARDNO]].map(function(a){ return a[ILLUST]; }).join('\u0001'));
 	if(field == 'tag') return norm(c[TAGS]);
-	if(!x.hay) x.hay = norm([c[ID], c[NAME], c[TEXT], c[TAGS], c[LIMITED], ARTS[c[CARDNO]].map(function(a){ return a[ILLUST]; }).join(' '), c[TYPE], c[CLASS], c[FLAVOR]].join('\u0001'));
+	if(!x.hay) x.hay = norm([c[ID], c[NAME], c[TEXT], c[TAGS], c[LIMITED], ARTS[c[CARDNO]].map(function(a){ return a[ILLUST]; }).join(' '), c[TYPE], c[CLASS]].join('\u0001'));
 	return x.hay + '\u0001' + norm(comments[c[CARDNO]] || '');
 }
 function textPass(x, terms, comments){
@@ -451,7 +451,7 @@ function infoTable(c, art){
 	var notes = []; if(c[IRIS] == '1') notes.push('IO'); if(c[DECKLIMIT] == '1') notes.push('デッキに1枚まで');
 	if(notes.length) rows.push('<tr class="ban"><th>制限</th><td>' + esc(notes.join(' / ')) + '</td></tr>');
 	if(c[TEXT]) rows.push('<tr><td colspan="2">' + formatText(c[TEXT]) + '</td></tr>');
-	if(c[FLAVOR]) rows.push('<tr><td colspan="2" style="color:#7a7385;font-size:13px">' + esc(c[FLAVOR]) + '</td></tr>');
+	// 風味文字（フレーバー）暫不顯示
 	return '<table class="info">' + rows.join('') + '</table>';
 }
 function showDetail(idx){

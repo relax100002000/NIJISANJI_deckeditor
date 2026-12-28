@@ -301,7 +301,7 @@ function search()
 
 		if(keywords.length > 0)
 		{
-			var hay = (c[ID] + " " + c[NAME] + " " + c[TEXT] + " " + c[TAGS] + " " + c[LIMITED] + " " + c[ILLUST] + " " + c[TYPE] + " " + c[CLASS] + " " + c[FLAVOR]).toLowerCase();
+			var hay = (c[ID] + " " + c[NAME] + " " + c[TEXT] + " " + c[TAGS] + " " + c[LIMITED] + " " + c[ILLUST] + " " + c[TYPE] + " " + c[CLASS]).toLowerCase();
 			var ok = true;
 			for(var k = 0; k < keywords.length; k++)
 			{
